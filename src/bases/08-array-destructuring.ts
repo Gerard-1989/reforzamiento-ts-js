@@ -61,15 +61,27 @@ console.log(letras, numeros);
 
 
  
-const useState = (primerString: string) => {
+// Esta función useState recibe un valor inicial (un string) 
+const useState = (valorInicial: string) => {
     return [
-        primerString,
-        (recibirStringParaImprimirConsola: string) => {
-            console.log(recibirStringParaImprimirConsola);
+        valorInicial, // → este es el valor "estado" inicial
+        (nuevoValor: string) => { // ← esta función es lo que llamamos `actualizarEstado`
+            // 🔹 "nuevoValor" es el argumento que le pasamos cuando queremos actualizar
+            // 🔹 En React real, aquí se cambiaría el estado y se haría un re-render
+            // 🔹 En nuestra versión solo imprime el valor recibido
+            console.log(nuevoValor);
         },
-    ] as const;
+    ] as const; // 'as const' asegura que TypeScript mantenga la tupla como [string, función]
 };
 
-const [name, setName] = useState('Goku');
-console.log(name);       // Goku
-setName('Vegeta');       // Imprime "Vegeta"
+// Desestructuramos el array que devuelve useState
+const [estado, actualizarEstado] = useState('Goku');
+
+console.log(estado);        // Imprime: Goku
+actualizarEstado('Vegeta'); // no estás viendo “Vegeta” porque estado cambió, sino porque la función actualizarEsado hace un console.log internamente.
+
+
+// 🔑 NOTA IMPORTANTE:
+// 'estado' **no cambia** después de llamar a actualizarEstado
+// porque la función que devolvimos NO modifica el valor, solo lo imprime
+
